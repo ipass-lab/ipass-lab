@@ -151,6 +151,13 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 .ch button{font-size:17px;line-height:1.7;padding:13px 16px;min-height:56px}
 .ch .t{white-space:pre-wrap;overflow-wrap:anywhere;padding-top:1px}
 .ch .k{margin-top:1px}
+/* 選択肢ごとの解説（回答後に各選択肢の下へ表示） */
+.ch button:has(.ce){flex-wrap:wrap;row-gap:6px}
+.ch .t{flex:1 1 0}
+.ch .ce{flex:1 1 100%;margin-left:42px;font-size:14px;line-height:1.7;color:#e8e8e8;padding-top:6px;border-top:1px dashed var(--line);white-space:normal}
+.ch .ce-ok{color:var(--ok)}
+.ch button:disabled{opacity:1}
+@media(max-width:600px){.ch .ce{margin-left:0;font-size:13.5px}}
 .src{font-size:12px;color:var(--mut);margin:14px 0 0}
 .src.mod{margin-top:2px}
 .qfig{margin:0 0 20px}
@@ -166,7 +173,7 @@ details.qfig[open] summary{margin-bottom:10px}
 .exp .note{color:#ffe27a;margin-bottom:8px}
 .exp p+p{margin-top:8px}
 /* 回答ボタン列：画面下に固定して親指で押しやすく */
-.qbar{position:sticky;bottom:0;z-index:5;display:flex;gap:8px;align-items:center;margin:18px calc(-1*var(--pad)) calc(-1*var(--pad));padding:10px var(--pad) max(10px,env(safe-area-inset-bottom));background:rgba(36,22,41,.97);border-top:1px solid var(--line);border-radius:0 0 18px 18px}
+.qbar{position:sticky;bottom:0;z-index:5;display:flex;gap:8px;align-items:center;margin:18px calc(-1*var(--pad)) calc(-1*var(--pad));padding:10px var(--pad) max(10px,env(safe-area-inset-bottom));background:rgba(20,20,20,.97);border-top:1px solid var(--line);border-radius:0 0 18px 18px}
 .qbar .nx{margin-left:auto;min-width:9.5em}
 .qbar button{padding:0 14px}
 .kbd{margin:14px 0 0}
@@ -240,6 +247,41 @@ body.tools-open .wrap{padding-bottom:120px}
  .tools-fab{display:none}
  .qbar{gap:6px}.qbar button{padding:0 12px}.qbar .nx{min-width:0;flex:1 1 auto}
  .qfig .tap{display:block;margin-left:0}
+}
+/* ---------- 頻出用語 ---------- */
+.entry-wide{grid-column:1/-1}
+.ttags{display:flex;flex-wrap:wrap;gap:6px}
+.ttag{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--deep);color:var(--ink);text-decoration:none;font-size:14px;line-height:1.3;cursor:pointer}
+.ttag small{color:var(--mut);font-size:11px}
+.ttag:hover{border-color:var(--rose)}
+.ttag:focus-visible,.btnlink:focus-visible,.solve:focus-visible,input[type=search]:focus-visible,.wrow label:has(input:focus-visible){outline:2px solid var(--rose);outline-offset:2px}
+.btnlink{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none;font-size:15px;flex:1 1 12em}
+.tterms{margin-top:14px;display:grid;gap:6px}
+.tterms .hint{margin:0}
+.tline{margin:0 0 6px;font-size:13px;color:var(--rose)}
+.wrow{margin:0 0 12px}
+.wrow label{display:flex;align-items:flex-start;gap:10px;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--deep);cursor:pointer;font-size:14px;line-height:1.5}
+.wrow label:has(input:checked){border-color:var(--rose)}
+.wrow input{flex:none;width:18px;height:18px;margin:2px 0 0;accent-color:var(--rose)}
+.wrow small{display:block;color:var(--mut);font-size:12px}
+.tsearch{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:8px 0 12px}
+.tsearch label{font-size:13px;color:var(--mut)}
+input[type=search]{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 12px;flex:1 1 16em}
+.rank td,.rank th{vertical-align:middle}
+.rank .rk{color:var(--mut);font-weight:400;width:3em;font-variant-numeric:tabular-nums}
+.rank .tt{white-space:normal;overflow-wrap:anywhere}
+.rank .num{white-space:nowrap;font-variant-numeric:tabular-nums}
+.rank .num small{color:var(--mut);font-size:11px}
+.solve{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap;font-size:14px}
+@media(max-width:600px){
+ .rank thead{display:none}
+ .rank tr{display:grid;grid-template-columns:2.2em auto auto minmax(0,1fr) auto;gap:0 10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+ .rank td{border:0;padding:0}
+ .rank .rk{grid-column:1;grid-row:1/3}
+ .rank .tt{grid-column:2/5;grid-row:1}
+ .rank .num{grid-row:2;font-size:13px;color:var(--mut)}
+ .rank td:last-child{grid-column:5;grid-row:1/3}
+ .rank .solve{font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){.prog i,.m i{transition:none}}
 .missd summary{list-style:none}.missd summary::-webkit-details-marker{display:none}
