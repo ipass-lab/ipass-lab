@@ -33,6 +33,7 @@ function normalize(){
   KQ=(Array.isArray(window.KQ)?window.KQ:[]).filter(o=>o&&typeof o.id==='string'&&Array.isArray(o.c)&&o.c.length===4&&F[o.f]&&Number.isInteger(o.a)&&o.a>=-1&&o.a<4)
     .map(o=>({id:o.id,y:String(o.y||''),n:+o.n||0,f:o.f,q:String(o.q||''),c:o.c.map(String),a:o.a,
       lead:typeof o.lead==='string'?o.lead:'',note:typeof o.note==='string'?o.note:'',mod:typeof o.mod==='string'?o.mod:'',exp:String(o.exp||''),
+      ce:Array.isArray(o.ce)&&o.ce.length===4?o.ce.map(x=>String(x||'')):null,
       src:String(o.src||''),fig:!!o.fig,img:typeof o.img==='string'&&IMG_RE.test(o.img)?o.img:''}));
   KY=(Array.isArray(window.KY)?window.KY:[]).filter(o=>o&&typeof o.y==='string').map(o=>({y:o.y,label:String(o.label||o.y)}));
   // KY が無いときは問題データから回を作る（データ順）
@@ -221,7 +222,9 @@ function answer(i){
   const r=rec(q.id);r.a++;if(ok)r.c++;r.last=ok;save();
   sess.log.push({q,ok});
   if(sess.mode==='exam'){ex.p[sess.y].ans[q.id]=ok;ex.p[sess.y].at=Date.now();saveEx()}
-  $('ch').querySelectorAll('button').forEach((b,j)=>{b.disabled=true;if(free?j===i:j===q.a)b.classList.add('right');else if(j===i)b.classList.add('wrong')});
+  $('ch').querySelectorAll('button').forEach((b,j)=>{b.disabled=true;if(free?j===i:j===q.a)b.classList.add('right');else if(j===i)b.classList.add('wrong');
+    // 選択肢ごとの解説（用語問題）：各選択肢の下に○✕と理由を表示
+    if(q.ce&&q.ce[j]){const okj=free||j===q.a,s=document.createElement('span');s.className='ce '+(okj?'ce-ok':'ce-ng');s.textContent=(okj?'○ ':'✕ ')+q.ce[j];b.appendChild(s)}});
   const head=free?'○ 正解（この問題はすべての選択肢を正解として扱います）':ok?'○ 正解':'× 不正解 ── 正解は '+K[q.a];
   const body=[q.note?`<p class="note">${esc(q.note)}</p>`:'',q.exp?`<p>${esc(q.exp)}</p>`:(free?'':`<p>正解：${K[q.a]}（解説は準備中です）</p>`)].join('');
   const qt=(QTERMS[q.id]||[]).slice(0,8);
